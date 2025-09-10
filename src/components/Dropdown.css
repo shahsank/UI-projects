@@ -1,0 +1,23 @@
+.app {
+  font-family: sans-serif;
+  font-size: 12px;
+}
+
+.menu-list {
+  background-color: #fff;
+  border: 1px solid #ccc;
+  font-family: sans-serif;
+  font-size: 12px;
+  display: flex;
+  flex-direction: column;
+  row-gap: 4px;
+  padding: 8px;
+  width: 100px;
+  position: absolute;
+  text-align: left;
+  overflow-y: auto;
+}
+
+.menu-list--end {
+  right: 0;
+}

@@ -1,0 +1,357 @@
+.filter-sidebar {
+  width: 280px;
+  background: #f8f9fa;
+  padding: 20px;
+  border-radius: 8px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  height: fit-content;
+  position: sticky;
+  top: 20px;
+  max-height: calc(100vh - 40px);
+  overflow-y: auto;
+}
+
+.filter-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+  padding-bottom: 10px;
+  border-bottom: 2px solid #e9ecef;
+}
+
+.filter-sidebar h3 {
+  margin: 0;
+  color: #333;
+  font-size: 18px;
+  font-weight: 600;
+}
+
+.close-filter-btn {
+  background: none;
+  border: none;
+  font-size: 24px;
+  color: #6c757d;
+  cursor: pointer;
+  padding: 0;
+  width: 30px;
+  height: 30px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  transition: all 0.2s ease;
+}
+
+.close-filter-btn:hover {
+  background: #e9ecef;
+  color: #495057;
+}
+
+.filter-group-ec {
+  display: flex;
+  flex-direction: column;
+  gap: 25px;
+}
+
+.filter-group-ec-item {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.filter-label {
+  font-weight: 600;
+  color: #495057;
+  font-size: 14px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+/* Checkbox styles */
+.filter-group-ec-item label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+  padding: 6px 0;
+  font-size: 14px;
+  color: #6c757d;
+  transition: color 0.2s ease;
+}
+
+.filter-group-ec-item label:hover {
+  color: #495057;
+}
+
+.filter-group-ec-item input[type='checkbox'] {
+  width: 16px;
+  height: 16px;
+  accent-color: #007bff;
+  cursor: pointer;
+}
+
+/* Price range styles */
+.price-range-container {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.filter-group-ec-item input[type='range'] {
+  width: 100%;
+  height: 6px;
+  border-radius: 3px;
+  background: #e9ecef;
+  outline: none;
+  -webkit-appearance: none;
+  margin: 10px 0;
+}
+
+.filter-group-ec-item input[type='range']::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: #007bff;
+  cursor: pointer;
+  border: 2px solid white;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+}
+
+.filter-group-ec-item input[type='range']::-moz-range-thumb {
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: #007bff;
+  cursor: pointer;
+  border: 2px solid white;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+}
+
+/* Price range display */
+.price-range-display {
+  display: flex;
+  justify-content: space-between;
+  font-size: 12px;
+  color: #6c757d;
+  margin-top: 5px;
+}
+
+/* Clear filters button */
+.clear-filters-btn {
+  background: #dc3545;
+  color: white;
+  border: none;
+  padding: 10px 16px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 13px;
+  font-weight: 500;
+  margin-top: 15px;
+  transition: all 0.2s ease;
+  width: 100%;
+}
+
+.clear-filters-btn:hover {
+  background: #c82333;
+  transform: translateY(-1px);
+  box-shadow: 0 2px 8px rgba(220, 53, 69, 0.3);
+}
+
+.clear-filters-btn:active {
+  transform: translateY(0);
+}
+
+/* Filter loading state */
+.filter-loading {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  color: #6c757d;
+  font-size: 14px;
+}
+
+.filter-loading::before {
+  content: '';
+  width: 16px;
+  height: 16px;
+  border: 2px solid #e9ecef;
+  border-top: 2px solid #007bff;
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+  margin-right: 8px;
+}
+
+@keyframes spin {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+/* Mobile Modal Styles */
+.filter-modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.5);
+  z-index: 1000;
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  padding: 20px;
+  animation: fadeIn 0.3s ease-out;
+}
+
+.filter-modal {
+  background: white;
+  border-radius: 12px;
+  width: 100%;
+  max-width: 400px;
+  max-height: 80vh;
+  overflow-y: auto;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+  animation: slideUp 0.3s ease-out;
+}
+
+.filter-modal .filter-sidebar {
+  width: 100%;
+  position: static;
+  max-height: none;
+  overflow-y: visible;
+  box-shadow: none;
+  border-radius: 12px;
+  padding: 20px;
+  box-sizing: border-box;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes slideUp {
+  from {
+    transform: translateY(50px);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+/* Mobile Filter Button */
+.mobile-filter-btn {
+  display: none;
+  align-items: center;
+  gap: 8px;
+  background: #007bff;
+  color: white;
+  border: none;
+  padding: 10px 16px;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.mobile-filter-btn:hover {
+  background: #0056b3;
+}
+
+.mobile-filter-btn .filter-count {
+  background: rgba(255, 255, 255, 0.2);
+  border-radius: 12px;
+  padding: 2px 8px;
+  font-size: 12px;
+  min-width: 20px;
+  text-align: center;
+}
+
+/* Responsive design */
+@media (max-width: 1024px) {
+  .filter-sidebar {
+    width: 250px;
+    padding: 15px;
+  }
+}
+
+@media (max-width: 768px) {
+  .filter-sidebar-ec {
+    .filter-sidebar {
+      display: none; /* Hide desktop sidebar on mobile */
+    }
+  }
+  .mobile-filter-btn {
+    display: flex;
+  }
+
+  .filter-modal-overlay {
+    padding: 10px;
+  }
+
+  .filter-modal {
+    max-width: 100%;
+    max-height: 90vh;
+  }
+
+  .filter-modal .filter-sidebar {
+    padding: 15px;
+    width: 100%;
+  }
+
+  .filter-group-ec {
+    gap: 20px;
+  }
+
+  .filter-group-ec-item label {
+    font-size: 15px;
+    padding: 8px 0;
+  }
+
+  .filter-group-ec-item input[type='checkbox'] {
+    width: 18px;
+    height: 18px;
+  }
+
+  .clear-filters-btn {
+    padding: 12px 16px;
+    font-size: 14px;
+  }
+}
+
+@media (max-width: 480px) {
+  .filter-modal-overlay {
+    padding: 5px;
+  }
+
+  .filter-modal .filter-sidebar {
+    padding: 15px;
+  }
+
+  .filter-sidebar h3 {
+    font-size: 16px;
+    margin-bottom: 15px;
+  }
+
+  .filter-label {
+    font-size: 13px;
+  }
+
+  .filter-group-ec-item label {
+    font-size: 14px;
+  }
+}

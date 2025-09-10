@@ -1,0 +1,392 @@
+.modal-example {
+  max-width: 800px;
+  margin: 0 auto;
+  padding: 20px;
+  background: white;
+  border-radius: 12px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+}
+
+.modal-header {
+  text-align: center;
+  margin-bottom: 30px;
+}
+
+.modal-header h2 {
+  color: #333;
+  margin-bottom: 10px;
+  font-size: 2rem;
+}
+
+.modal-header p {
+  color: #666;
+  font-size: 1.1rem;
+}
+
+.modal-buttons {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 15px;
+  margin-bottom: 30px;
+}
+
+.modal-btn {
+  padding: 15px 20px;
+  border: none;
+  border-radius: 8px;
+  font-size: 1rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.modal-btn.simple {
+  background: #007bff;
+  color: white;
+}
+
+.modal-btn.simple:hover {
+  background: #0056b3;
+  transform: translateY(-2px);
+}
+
+.modal-btn.form {
+  background: #28a745;
+  color: white;
+}
+
+.modal-btn.form:hover {
+  background: #1e7e34;
+  transform: translateY(-2px);
+}
+
+.modal-btn.confirmation {
+  background: #ffc107;
+  color: #212529;
+}
+
+.modal-btn.confirmation:hover {
+  background: #e0a800;
+  transform: translateY(-2px);
+}
+
+.modal-btn.image {
+  background: #17a2b8;
+  color: white;
+}
+
+.modal-btn.image:hover {
+  background: #138496;
+  transform: translateY(-2px);
+}
+
+.modal-btn.nested {
+  background: #6f42c1;
+  color: white;
+}
+
+.modal-btn.nested:hover {
+  background: #5a32a3;
+  transform: translateY(-2px);
+}
+
+/* Modal Backdrop */
+.modal-backdrop {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.5);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 1000;
+  animation: fadeIn 0.3s ease;
+}
+
+.nested-backdrop {
+  background: rgba(0, 0, 0, 0.7);
+  z-index: 1001;
+}
+
+/* Modal Content */
+.modal-content {
+  background: white;
+  border-radius: 12px;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
+  max-width: 90vw;
+  max-height: 90vh;
+  overflow: hidden;
+  animation: slideIn 0.3s ease;
+  position: relative;
+}
+
+.simple-modal {
+  width: 500px;
+}
+
+.form-modal {
+  width: 600px;
+}
+
+.confirmation-modal {
+  width: 450px;
+}
+
+.image-modal {
+  width: 700px;
+}
+
+.nested-modal {
+  width: 500px;
+}
+
+.nested-content {
+  width: 400px;
+  transform: scale(0.9);
+}
+
+/* Modal Header */
+.modal-content .modal-header {
+  padding: 20px 25px;
+  border-bottom: 1px solid #e9ecef;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: #f8f9fa;
+}
+
+.modal-content .modal-header h3 {
+  margin: 0;
+  color: #333;
+  font-size: 1.3rem;
+}
+
+.close-btn {
+  background: none;
+  border: none;
+  font-size: 1.5rem;
+  color: #666;
+  cursor: pointer;
+  padding: 0;
+  width: 30px;
+  height: 30px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  transition: all 0.3s ease;
+}
+
+.close-btn:hover {
+  background: #e9ecef;
+  color: #333;
+}
+
+/* Modal Body */
+.modal-content .modal-body {
+  padding: 25px;
+  max-height: 60vh;
+  overflow-y: auto;
+}
+
+.modal-content .modal-body p {
+  margin: 0 0 15px 0;
+  line-height: 1.6;
+  color: #333;
+}
+
+/* Form Styles */
+.form-group {
+  margin-bottom: 20px;
+}
+
+.form-group label {
+  display: block;
+  margin-bottom: 5px;
+  font-weight: 500;
+  color: #333;
+}
+
+.form-group input,
+.form-group textarea {
+  width: 100%;
+  padding: 10px 12px;
+  border: 2px solid #e1e5e9;
+  border-radius: 6px;
+  font-size: 1rem;
+  transition: border-color 0.3s ease;
+  box-sizing: border-box;
+}
+
+.form-group input:focus,
+.form-group textarea:focus {
+  outline: none;
+  border-color: #007bff;
+}
+
+.form-group textarea {
+  resize: vertical;
+  min-height: 100px;
+}
+
+/* Confirmation Modal */
+.confirmation-icon {
+  text-align: center;
+  font-size: 3rem;
+  margin-bottom: 20px;
+}
+
+/* Image Modal */
+.modal-image {
+  width: 100%;
+  height: auto;
+  border-radius: 8px;
+  margin-bottom: 15px;
+}
+
+/* Modal Footer */
+.modal-content .modal-footer {
+  padding: 20px 25px;
+  border-top: 1px solid #e9ecef;
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  background: #f8f9fa;
+}
+
+/* Button Styles */
+.btn {
+  padding: 10px 20px;
+  border: none;
+  border-radius: 6px;
+  font-size: 1rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.btn-primary {
+  background: #007bff;
+  color: white;
+}
+
+.btn-primary:hover {
+  background: #0056b3;
+}
+
+.btn-secondary {
+  background: #6c757d;
+  color: white;
+}
+
+.btn-secondary:hover {
+  background: #545b62;
+}
+
+.btn-danger {
+  background: #dc3545;
+  color: white;
+}
+
+.btn-danger:hover {
+  background: #c82333;
+}
+
+/* Animations */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes slideIn {
+  from {
+    opacity: 0;
+    transform: translateY(-50px) scale(0.9);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .modal-buttons {
+    grid-template-columns: 1fr;
+  }
+
+  .modal-content {
+    margin: 20px;
+    max-width: calc(100vw - 40px);
+    max-height: calc(100vh - 40px);
+  }
+
+  .simple-modal,
+  .form-modal,
+  .confirmation-modal,
+  .image-modal,
+  .nested-modal {
+    width: 100%;
+  }
+
+  .nested-content {
+    width: 100%;
+    transform: scale(1);
+  }
+
+  .modal-content .modal-header,
+  .modal-content .modal-body,
+  .modal-content .modal-footer {
+    padding: 15px 20px;
+  }
+
+  .modal-content .modal-header h3 {
+    font-size: 1.1rem;
+  }
+
+  .close-btn {
+    font-size: 1.3rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .modal-example {
+    padding: 15px;
+  }
+
+  .modal-header h2 {
+    font-size: 1.5rem;
+  }
+
+  .modal-btn {
+    padding: 12px 16px;
+    font-size: 0.9rem;
+  }
+
+  .modal-content .modal-header,
+  .modal-content .modal-body,
+  .modal-content .modal-footer {
+    padding: 12px 15px;
+  }
+
+  .btn {
+    padding: 8px 16px;
+    font-size: 0.9rem;
+  }
+
+  .modal-content .modal-footer {
+    flex-direction: column;
+  }
+
+  .modal-content .modal-footer .btn {
+    width: 100%;
+  }
+}
