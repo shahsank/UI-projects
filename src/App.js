@@ -17,6 +17,7 @@ import FilesExplorer from './components/FileExplorer';
 import { FilesExplorerProvider } from './context/FilesExplorerContext';
 import Splitwise from './components/Splitwise';
 import { SplitwiseProvider } from './context/SplitwiseContext';
+import CarouselContainer from './components/CarouselContainer';
 
 function App() {
   const [currentPractice, setCurrentPractice] = useState('todo');
@@ -44,6 +45,7 @@ function App() {
     { id: 'texteditor', name: 'Text Editor', component: TextEditor },
     { id: 'filesexplorer', name: 'File Explorer', component: FilesExplorer },
     { id: 'splitwise', name: 'Splitwise', component: Splitwise },
+    { id: 'carousel', name: 'Carousel', component: CarouselContainer },
   ];
 
   const playgroundOptions = [
